@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mx-sport-runtime-c275ff793dfa';
+const CACHE_NAME = 'mx-sport-runtime-565b2bc25b54';
 const BASE_PATH = new URL('./', self.registration.scope).pathname;
 const APP_SHELL = [
   ...["assets/index-Cw8jjYhr.js","assets/index-xJtihi0G.css","assets/WebLanding-CKLvaSgx.js","assets/BrandMark-JaGaIFgK.js","assets/Showroom-CcKd0Y3k.js","assets/search-B7JUqxjt.js","assets/Showroom-Mu7T-Ycj.css","assets/arrow-up-right-BdQMijSm.js","assets/chevron-down-CY2jPWXJ.js","assets/App-Dm-KH9Pu.js"].map(path => BASE_PATH + path),
@@ -32,6 +32,29 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+// Both public entry routes share the same HTML. Never substitute it for an API
+// response, an unknown path or a permission error.
+async function navigate(request) {
+  const controller = new AbortController();
+  const network = fetch(request, {cache: 'no-cache', signal: controller.signal})
+    .catch(() => null);
+  const shell = caches.open(CACHE_NAME).then(cache => cache.match(BASE_PATH)).catch(() => null);
+  let timer;
+  try {
+    const deadline = new Promise(resolve => {
+      timer = setTimeout(() => resolve(null), 4000);
+    });
+    const response = await Promise.race([network, deadline]);
+    if (response && response.status < 500) return response;
+    const fallback = await shell;
+    if (!fallback) return response || (await network) || Response.error();
+    if (!response) controller.abort();
+    return fallback;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
@@ -43,8 +66,7 @@ self.addEventListener('fetch', (event) => {
 
   if (request.mode === 'navigate') {
     if (path && path !== 'index.html') return;
-    event.respondWith(fetch(request, { cache: 'no-cache' }).catch(async () =>
-      (await caches.open(CACHE_NAME)).match(BASE_PATH)));
+    event.respondWith(navigate(request));
     return;
   }
 
