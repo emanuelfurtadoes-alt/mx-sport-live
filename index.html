@@ -29,82 +29,10 @@
     <script type="application/ld+json">
       {"@context":"https://schema.org","@type":"WebSite","name":"MX Sport Uruguay","alternateName":"MX Sport","url":"https://emanuelfurtadoes-alt.github.io/mx-sport-live/index.html?vista=web","inLanguage":"es-UY","description":"Ropa deportiva y accesorios MX Sport, con acceso a una app de entrenamiento."}
     </script>
-    <script type="module" crossorigin src="/mx-sport-live/assets/index-Cw8jjYhr.js"></script>
-    <link rel="stylesheet" crossorigin href="/mx-sport-live/assets/index-xJtihi0G.css">
-  <style>
-#mx-release{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;color:#c9c9cf;font:500 12px/1.5 system-ui,sans-serif;padding:4px 2px;margin-bottom:12px}
-#mx-release b{color:#fff;font-variant-numeric:tabular-nums}
-#mx-release [role=status]{margin-left:auto;display:flex;align-items:center;gap:6px}
-#mx-release [role=status]:before{content:'';width:7px;height:7px;border-radius:100%;background:#e3aa51}
-#mx-release[data-ok=true] [role=status]:before{background:#47d9a1}
-#mx-release button{background:#d81b36;color:#fff;border:0;padding:0 16px;min-height:44px;border-radius:12px;font:700 13px system-ui;cursor:pointer}
-#mx-release button[hidden]{display:none}
-</style>
+    <script type="module" crossorigin src="/mx-sport-live/assets/index-CMQZUQ5O.js"></script>
+    <link rel="stylesheet" crossorigin href="/mx-sport-live/assets/index-zfPq5Y2g.css">
   </head>
   <body>
     <div id="root"></div>
-  <script>
-(() => {
-  if(new URLSearchParams(location.search).get('vista')==='web') return;
-  const bar=document.createElement('section');
-  bar.id='mx-release';
-  bar.setAttribute('aria-label','Versión de la aplicación');
-  bar.innerHTML='<span>MX Sport <b>v1.1.0</b></span><span role="status"></span><button type="button" hidden>Actualizar</button>';
-  const label=bar.querySelector('[role=status]'), btn=bar.querySelector('button');
-  function mount(){
-    const main=document.querySelector('#root main.mx-tab-enter, #root main.max-w-7xl')||document.querySelector('#root main');
-    if(main){if(!main.contains(bar))main.prepend(bar);return}
-    const login=document.querySelector('#root form input[type=password]')?.closest('form')?.parentElement;
-    if(login && !login.contains(bar))login.prepend(bar);
-  }
-  new MutationObserver(mount).observe(document.getElementById('root'),{childList:true,subtree:true});
-  mount();
-  const sw=navigator.serviceWorker;
-  let reg,checking=false,failed=false,applying=false;
-  function draw(){
-    const ready=reg?.waiting?.state==='installed';
-    const text=applying?'Actualizando…':ready?'Actualización disponible':!navigator.onLine?'Sin conexión':!sw?'Sin verificación':failed?'No se pudo verificar':reg?.installing?'Descargando…':checking||!reg?'Verificando…':'Actualizada';
-    if(label.textContent!==text)label.textContent=text;
-    bar.dataset.ok=String(text==='Actualizada');
-    btn.hidden=!ready||applying;
-  }
-  const watched=new WeakSet();
-  function watch(){
-    const worker=reg?.installing;
-    if(worker&&!watched.has(worker)){
-      watched.add(worker);
-      worker.addEventListener('statechange',()=>{if(worker.state==='redundant')failed=true;draw()});
-    }
-    draw();
-  }
-  async function check(){
-    if(!sw||checking||!navigator.onLine||document.hidden){draw();return}
-    checking=true;failed=false;draw();
-    try{
-      const next=await sw.getRegistration(new URL('./',location.href).href);
-      if(!next){failed=true;return}
-      if(next!==reg){reg=next;reg.addEventListener('updatefound',watch)}
-      watch();
-      if(!reg.installing&&!reg.waiting)await reg.update();
-    }catch{failed=true}
-    finally{checking=false;watch()}
-  }
-  btn.onclick=()=>{
-    if(!reg?.waiting){void check();return}
-    if(!confirm('Guardá el entrenamiento antes de recargar MX Sport. ¿Actualizar ahora?'))return;
-    applying=true;draw();
-    sw.addEventListener('controllerchange',()=>location.reload(),{once:true});
-    reg.waiting.postMessage('MX_APPLY_UPDATE');
-    setTimeout(()=>{applying=false;draw()},12000);
-  };
-  addEventListener('online',check);addEventListener('offline',draw);
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden)void check()});
-  draw();
-  if(sw){
-    sw.ready.then(check).catch(()=>{failed=true;draw()});
-    setTimeout(()=>{if(!reg)void check()},6500);
-  }
-})();
-</script>
   </body>
 </html>
