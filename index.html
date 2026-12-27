@@ -53,7 +53,9 @@
   const label=bar.querySelector('[role=status]'), btn=bar.querySelector('button');
   function mount(){
     const main=document.querySelector('#root main.mx-tab-enter, #root main.max-w-7xl')||document.querySelector('#root main');
-    if(main && !main.contains(bar))main.prepend(bar);
+    if(main){if(!main.contains(bar))main.prepend(bar);return}
+    const login=document.querySelector('#root form input[type=password]')?.closest('form')?.parentElement;
+    if(login && !login.contains(bar))login.prepend(bar);
   }
   new MutationObserver(mount).observe(document.getElementById('root'),{childList:true,subtree:true});
   mount();
