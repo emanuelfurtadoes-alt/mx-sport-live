@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mx-sport-runtime-565b2bc25b54';
+const CACHE_NAME = 'mx-sport-runtime-1.1.0-565b2bc25b54-1';
 const BASE_PATH = new URL('./', self.registration.scope).pathname;
 const APP_SHELL = [
   ...["assets/index-Cw8jjYhr.js","assets/index-xJtihi0G.css","assets/WebLanding-CKLvaSgx.js","assets/BrandMark-JaGaIFgK.js","assets/Showroom-CcKd0Y3k.js","assets/search-B7JUqxjt.js","assets/Showroom-Mu7T-Ycj.css","assets/arrow-up-right-BdQMijSm.js","assets/chevron-down-CY2jPWXJ.js","assets/App-Dm-KH9Pu.js"].map(path => BASE_PATH + path),
